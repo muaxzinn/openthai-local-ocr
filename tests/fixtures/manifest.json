@@ -1,0 +1,22 @@
+[
+  {
+    "file": "01_thai_standard.png",
+    "label": "Thai + English Standard Notice (PNG)"
+  },
+  {
+    "file": "02_thai_digits.png",
+    "label": "Thai Digits ๕/๙ Test (PNG)"
+  },
+  {
+    "file": "03_color_banner.png",
+    "label": "Light Text on Dark Gradient (PNG)"
+  },
+  {
+    "file": "04_mixed_format.jpg",
+    "label": "Thai + English Receipt (JPG)"
+  },
+  {
+    "file": "05_thai_webp.webp",
+    "label": "Thai Text WEBP Format"
+  }
+]

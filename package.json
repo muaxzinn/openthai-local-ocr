@@ -1,0 +1,32 @@
+{
+  "name": "openthai-local-ocr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first, offline-capable browser OCR using OpenThai 2.2 OCR Text (ONNX Runtime Web + Web Worker)",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "copy:ort": "node scripts/copy_ort_assets.mjs",
+    "models:download": "python3 scripts/download_models.py",
+    "models:inspect": ".venv-ref/bin/python scripts/inspect_onnx.py",
+    "parity": "npx tsx scripts/compare_parity.ts"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "onnxruntime-web": "^1.21.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

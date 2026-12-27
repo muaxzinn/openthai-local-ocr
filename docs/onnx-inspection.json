@@ -1,0 +1,291 @@
+{
+  "models": [
+    {
+      "file": "det.onnx",
+      "size_bytes": 1780590,
+      "ir_version": 10,
+      "producer": "",
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 14
+        }
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "FLOAT",
+          "shape": [
+            "DynamicDimension.0",
+            3,
+            "DynamicDimension.1",
+            "DynamicDimension.2"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fetch_name_0",
+          "dtype": "FLOAT",
+          "shape": [
+            "ConvTranspose_459_o0__d0",
+            1,
+            "ConvTranspose_459_o0__d2",
+            "ConvTranspose_459_o0__d3"
+          ]
+        }
+      ],
+      "num_nodes": 242,
+      "num_unique_ops": 14,
+      "operators": {
+        "Add": 36,
+        "Concat": 2,
+        "Conv": 83,
+        "ConvTranspose": 2,
+        "Div": 13,
+        "Erf": 13,
+        "GlobalAveragePool": 8,
+        "HardSigmoid": 13,
+        "MaxPool": 1,
+        "Mul": 39,
+        "ReduceMean": 5,
+        "Relu": 20,
+        "Resize": 6,
+        "Sigmoid": 1
+      }
+    },
+    {
+      "file": "rec.onnx",
+      "size_bytes": 2392837,
+      "ir_version": 8,
+      "producer": "pytorch 2.13.0",
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 17
+        }
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "FLOAT",
+          "shape": [
+            "n",
+            3,
+            48,
+            "w"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "probs",
+          "dtype": "FLOAT",
+          "shape": [
+            "n",
+            "t",
+            530
+          ]
+        }
+      ],
+      "num_nodes": 149,
+      "num_unique_ops": 16,
+      "operators": {
+        "Add": 19,
+        "AveragePool": 1,
+        "Cast": 2,
+        "Constant": 31,
+        "Conv": 37,
+        "Div": 10,
+        "Erf": 10,
+        "GlobalAveragePool": 3,
+        "HardSigmoid": 3,
+        "HardSwish": 2,
+        "MatMul": 2,
+        "Mul": 23,
+        "Relu": 3,
+        "Softmax": 1,
+        "Squeeze": 1,
+        "Transpose": 1
+      }
+    },
+    {
+      "file": "rec2.onnx",
+      "size_bytes": 2392837,
+      "ir_version": 8,
+      "producer": "pytorch 2.13.0",
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 17
+        }
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "FLOAT",
+          "shape": [
+            "n",
+            3,
+            48,
+            "w"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "probs",
+          "dtype": "FLOAT",
+          "shape": [
+            "n",
+            "t",
+            530
+          ]
+        }
+      ],
+      "num_nodes": 149,
+      "num_unique_ops": 16,
+      "operators": {
+        "Add": 19,
+        "AveragePool": 1,
+        "Cast": 2,
+        "Constant": 31,
+        "Conv": 37,
+        "Div": 10,
+        "Erf": 10,
+        "GlobalAveragePool": 3,
+        "HardSigmoid": 3,
+        "HardSwish": 2,
+        "MatMul": 2,
+        "Mul": 23,
+        "Relu": 3,
+        "Softmax": 1,
+        "Squeeze": 1,
+        "Transpose": 1
+      }
+    },
+    {
+      "file": "judge9.onnx",
+      "size_bytes": 1689357,
+      "ir_version": 8,
+      "producer": "pytorch 2.9.0",
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 17
+        }
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "FLOAT",
+          "shape": [
+            "n",
+            1,
+            48,
+            80
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "p",
+          "dtype": "FLOAT",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "num_nodes": 21,
+      "num_unique_ops": 7,
+      "operators": {
+        "Constant": 1,
+        "Conv": 8,
+        "Flatten": 1,
+        "Gather": 1,
+        "Gemm": 1,
+        "Relu": 8,
+        "Sigmoid": 1
+      }
+    },
+    {
+      "file": "dewarp_mask.onnx",
+      "size_bytes": 4611287,
+      "ir_version": 8,
+      "producer": "pytorch 2.5.1",
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 17
+        }
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            1,
+            512,
+            512
+          ]
+        }
+      ],
+      "num_nodes": 631,
+      "num_unique_ops": 10,
+      "operators": {
+        "Add": 11,
+        "Concat": 89,
+        "Constant": 152,
+        "Conv": 119,
+        "MaxPool": 33,
+        "Relu": 112,
+        "Resize": 38,
+        "Shape": 38,
+        "Sigmoid": 1,
+        "Slice": 38
+      }
+    }
+  ],
+  "all_unique_ops": [
+    "Add",
+    "AveragePool",
+    "Cast",
+    "Concat",
+    "Constant",
+    "Conv",
+    "ConvTranspose",
+    "Div",
+    "Erf",
+    "Flatten",
+    "Gather",
+    "Gemm",
+    "GlobalAveragePool",
+    "HardSigmoid",
+    "HardSwish",
+    "MatMul",
+    "MaxPool",
+    "Mul",
+    "ReduceMean",
+    "Relu",
+    "Resize",
+    "Shape",
+    "Sigmoid",
+    "Slice",
+    "Softmax",
+    "Squeeze",
+    "Transpose"
+  ]
+}
