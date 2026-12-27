@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { BASE_PATH } from "@/lib/base-path";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "OpenThai 2.2 — Local OCR",
   description:
     "ถ่ายรูปหรือเลือกรูปเพื่ออ่านข้อความภาษาไทยและอังกฤษภายในเครื่องทันที แบบ Offline 100%",
-  manifest: "/manifest.webmanifest",
+  manifest: `${BASE_PATH}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

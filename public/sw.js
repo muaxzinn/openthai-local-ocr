@@ -1,15 +1,15 @@
-const CACHE_NAME = "openthai-local-ocr-shell-v1";
+const CACHE_NAME = "openthai-local-ocr-shell-v2";
 const PRECACHE_URLS = [
-  "/",
-  "/manifest.webmanifest",
-  "/models/det.onnx",
-  "/models/rec.onnx",
-  "/models/rec2.onnx",
-  "/models/judge9.onnx",
-  "/models/rec_dict.txt",
-  "/models/config.json",
-  "/models/det.yml",
-  "/models/NOTICE",
+  "./",
+  "./manifest.webmanifest",
+  "./models/det.onnx",
+  "./models/rec.onnx",
+  "./models/rec2.onnx",
+  "./models/judge9.onnx",
+  "./models/rec_dict.txt",
+  "./models/config.json",
+  "./models/det.yml",
+  "./models/NOTICE",
 ];
 
 self.addEventListener("install", (event) => {
@@ -19,7 +19,7 @@ self.addEventListener("install", (event) => {
         try {
           await cache.add(url);
         } catch {
-          // Non-fatal during install if dev asset not ready yet
+          // Non-fatal during install if asset is unavailable
         }
       }
       self.skipWaiting();
@@ -29,11 +29,10 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)),
-      ),
-    ).then(() => self.clients.claim()),
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -41,11 +40,14 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Strictly same-origin only; never cache or proxy external hosts
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for immutable models & ORT WASM runtime assets
-  if (url.pathname.startsWith("/models/") || url.pathname.startsWith("/ort/") || url.pathname.startsWith("/_next/static/")) {
+  // Cache-first for immutable models, ORT WASM assets, and Next.js static chunks
+  if (
+    url.pathname.includes("/models/") ||
+    url.pathname.includes("/ort/") ||
+    url.pathname.includes("/_next/static/")
+  ) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         const hit = await cache.match(req);
@@ -58,8 +60,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first with offline cache fallback for HTML/navigation
-  if (req.mode === "navigate" || url.pathname === "/") {
+  // Network-first with offline cache fallback for HTML navigation
+  if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
         .then((resp) => {
@@ -69,7 +71,7 @@ self.addEventListener("fetch", (event) => {
           }
           return resp;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("/"))),
+        .catch(() => caches.match(req).then((hit) => hit || caches.match("./"))),
     );
   }
 });

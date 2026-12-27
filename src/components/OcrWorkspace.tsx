@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { BASE_PATH, withBasePath } from "@/lib/base-path";
 import type { ExecutionProviderMode, OcrResult } from "@/ocr/types";
 import type { WorkerRequest, WorkerResponse } from "@/ocr/worker-protocol";
 
@@ -179,7 +180,7 @@ export function OcrWorkspace() {
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
-        .register("/sw.js")
+        .register(withBasePath("/sw.js"))
         .then(() => setSwReady(true))
         .catch(() => setSwReady(false));
     }
@@ -228,7 +229,7 @@ export function OcrWorkspace() {
       }
     };
 
-    const initMsg: WorkerRequest = { type: "init", provider: "wasm" };
+    const initMsg: WorkerRequest = { type: "init", provider: "wasm", basePath: BASE_PATH };
     worker.postMessage(initMsg);
     setModelLoading(true);
 
@@ -271,6 +272,7 @@ export function OcrWorkspace() {
         height: bmp.height,
         rgbaBuffer: imgData.data.buffer,
         provider,
+        basePath: BASE_PATH,
       };
       worker.postMessage(msg, [imgData.data.buffer]);
     },
@@ -307,7 +309,7 @@ export function OcrWorkspace() {
   const handleLoadSample = useCallback(async () => {
     setErrorMessage(null);
     try {
-      const resp = await fetch("/samples/01_thai_standard.png");
+      const resp = await fetch(withBasePath("/samples/01_thai_standard.png"));
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const blob = await resp.blob();
       const file = new File([blob], "01_thai_standard.png", { type: "image/png" });
@@ -329,7 +331,7 @@ export function OcrWorkspace() {
       setModelLoading(true);
       setErrorMessage(null);
       setStatusMessage(`กำลังสลับไปยัง ${next.toUpperCase()}...`);
-      const msg: WorkerRequest = { type: "init", provider: next };
+      const msg: WorkerRequest = { type: "init", provider: next, basePath: BASE_PATH };
       workerRef.current.postMessage(msg);
     }
   };

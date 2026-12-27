@@ -5,6 +5,7 @@ export type WorkerRequest =
   | {
       type: "init";
       provider: ExecutionProviderMode;
+      basePath?: string;
     }
   | {
       type: "ocr";
@@ -13,6 +14,7 @@ export type WorkerRequest =
       height: number;
       rgbaBuffer: ArrayBuffer;
       provider: ExecutionProviderMode;
+      basePath?: string;
     }
   | {
       type: "cache_info";

@@ -16,7 +16,7 @@ function post(msg: WorkerResponse): void {
   ctx.postMessage(msg);
 }
 
-async function ensurePipeline(provider: ExecutionProviderMode): Promise<LineOcrPipeline> {
+async function ensurePipeline(provider: ExecutionProviderMode, basePath = ""): Promise<LineOcrPipeline> {
   if (pipeline && loadedProvider === provider) {
     return pipeline;
   }
@@ -24,12 +24,13 @@ async function ensurePipeline(provider: ExecutionProviderMode): Promise<LineOcrP
     return initPromise;
   }
 
+  const normalized = basePath.replace(/\/+$/, "");
   loadedProvider = provider;
   const t0 = performance.now();
   initPromise = (async () => {
     const models = await loadOpenThaiModels({
-      modelsBaseUrl: "/models",
-      ortBasePath: "/ort/",
+      modelsBaseUrl: `${normalized}/models`,
+      ortBasePath: `${normalized}/ort/`,
       provider,
       onProgress: (progress) => {
         post({ type: "init_progress", progress });
@@ -61,7 +62,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const msg = event.data;
   try {
     if (msg.type === "init") {
-      await ensurePipeline(msg.provider);
+      await ensurePipeline(msg.provider, msg.basePath ?? "");
       return;
     }
 
@@ -81,7 +82,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     }
 
     if (msg.type === "ocr") {
-      const engine = await ensurePipeline(msg.provider);
+      const engine = await ensurePipeline(msg.provider, msg.basePath ?? "");
       const rgba = new Uint8ClampedArray(msg.rgbaBuffer);
       const bgr = rgbaToBgr(rgba, msg.width, msg.height);
       const result = await engine.read(bgr, (stage) => {
